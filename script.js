@@ -11,11 +11,38 @@ let cart = JSON.parse(localStorage.getItem('prosafe-cart')) || [];
 let user = JSON.parse(localStorage.getItem('prosafe-user')) || null;
 
 // Init
+console.log('ProSafe Script Loaded');
+
+// Make functions global for HTML onclick handlers
+window.addToCart = addToCart;
+window.removeFromCart = removeFromCart;
+window.updateQuantity = updateQuantity;
+window.toggleCart = toggleCart;
+window.checkout = checkout;
+window.openLoginModal = openLoginModal;
+window.closeLoginModal = closeLoginModal;
+window.resetLogin = resetLogin;
+window.handleSendOtp = handleSendOtp;
+window.handleVerifyOtp = handleVerifyOtp;
+window.logout = logout;
+window.openSyncModal = openSyncModal;
+window.closeSyncModal = closeSyncModal;
+window.finishSync = finishSync;
+window.openDashboard = openDashboard;
+window.closeDashboard = closeDashboard;
+window.handleTriggerSOS = handleTriggerSOS;
+window.handlePlaySound = handlePlaySound;
+
 document.addEventListener('DOMContentLoaded', () => {
-    renderProducts();
-    updateCartUI();
-    updateAuthUI();
-    lucide.createIcons();
+    console.log('DOM Ready');
+    try {
+        renderProducts();
+        updateCartUI();
+        updateAuthUI();
+        lucide.createIcons();
+    } catch (e) {
+        console.error('Initialization Error:', e);
+    }
 
     // Navbar Scroll Effect
     window.addEventListener('scroll', () => {
@@ -69,6 +96,7 @@ function renderProducts() {
 
 // Cart Logic
 function addToCart(id) {
+    console.log('Adding to cart:', id);
     const product = products.find(p => p.id === id);
     const existing = cart.find(i => i.id === id);
     if (existing) {
@@ -154,6 +182,7 @@ function updateCartUI() {
 }
 
 function toggleCart(forceOpen = false) {
+    console.log('Toggling cart');
     const modal = document.getElementById('cart-modal');
     const content = document.getElementById('cart-content');
     if (modal.classList.contains('hidden') || forceOpen === true) {
